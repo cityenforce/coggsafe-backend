@@ -23,10 +23,12 @@ const createOrAssignBoss = asyncHandler(async (req, res) => {
     email,
     collectionIds,
     groupRole: groupRole || 'boss',
+    groupRole: groupRole || 'people leader',
   });
   ApiResponse.send(res, {
     statusCode: result.isExistingUser ? httpStatus.OK : httpStatus.CREATED,
     message: result.isExistingUser ? 'Boss role assigned to existing user' : 'Boss user created',
+    message: result.isExistingUser ? 'People Leader role assigned to existing user' : 'People Leader user created',
     data: result,
   });
 });
